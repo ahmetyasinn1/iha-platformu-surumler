@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+    <title>Opifex takım daveti</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f5f7;
+        --kart: #fff;
+        --yazi: #16181d;
+        --soluk: #565c68;
+        --cizgi: #c9ced8;
+        --ana: #2f5bd8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14161a;
+          --kart: #1d2026;
+          --yazi: #eceef2;
+          --soluk: #a4abb8;
+          --cizgi: #3a404b;
+          --ana: #4a74ea;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--yazi);
+        font:
+          16px/1.5 'Segoe UI',
+          system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(400px, calc(100vw - 32px));
+        box-sizing: border-box;
+        padding: 32px;
+        border: 1px solid var(--cizgi);
+        border-radius: 12px;
+        background: var(--kart);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      p {
+        margin: 0 0 16px;
+        color: var(--soluk);
+      }
+      code {
+        display: block;
+        margin: 0 0 20px;
+        padding: 12px;
+        border: 1px dashed var(--cizgi);
+        border-radius: 8px;
+        font:
+          600 22px/1.3 Consolas,
+          monospace;
+        user-select: all;
+      }
+      a.ana {
+        display: block;
+        padding: 12px;
+        border-radius: 8px;
+        background: var(--ana);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--ana);
+        outline-offset: 3px;
+      }
+      p.alt {
+        margin: 20px 0 0;
+        font-size: 14px;
+      }
+      p.alt a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="baslik">Takıma davet edildin</h1>
+      <p id="metin">Takım kodun:</p>
+      <code id="kod" hidden></code>
+      <a class="ana" id="ac" hidden>Opifex'te aç</a>
+      <p class="alt">Opifex yüklü değil mi? <a href="https://github.com/ahmetyasinn1/iha-platformu-surumler/releases/latest">İndir</a></p>
+    </main>
+    <script>
+      // Kod yalnız # sonrasında durur, sunucuya gitmez. Biçim src/takim/kod.ts ile aynıdır.
+      function goster() {
+        var kod = location.hash.slice(1),
+          gecerli = /^[A-HJ-NP-Z2-9]{12}$/.test(kod);
+        document.getElementById('kod').hidden = document.getElementById('ac').hidden = !gecerli;
+        document.getElementById('baslik').textContent = gecerli ? 'Takıma davet edildin' : 'Davet okunamadı';
+        document.getElementById('metin').textContent = gecerli ? 'Takım kodun:' : 'Bağlantı eksik ya da bozuk. Kaptandan yeniden iste.';
+        if (!gecerli) return;
+        document.getElementById('kod').textContent = kod.replace(/(.{4})(?=.)/g, '$1 ');
+        document.getElementById('ac').href = 'opifex://katil/' + kod;
+      }
+      addEventListener('hashchange', goster);
+      goster();
+    </script>
+  </body>
+</html>
