@@ -1,13 +1,14 @@
-# İHA Platformu — kurulum dosyaları
+# Opifex kurulum dosyaları
 
-Bu depoda yalnızca kurulum dosyaları bulunur; kaynak kod burada değildir.
+**[Opifex'i indir](https://github.com/ahmetyasinn1/iha-platformu-surumler/releases/latest/download/Opifex-Kur.exe)** (1 MB'tan küçük, gerisini kendisi indirir)
 
-En son sürüm: **Releases** bölümü.
+Bu depoda yalnızca kurulum dosyaları bulunur; kaynak kod burada değildir. Tüm sürümler: [Releases](https://github.com/ahmetyasinn1/iha-platformu-surumler/releases)
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `iha-platformu-kurulum-<sürüm>.exe` | Tam kurulum. İnternet gerekmez. |
-| `iha-platformu-web-kurulum-<sürüm>.exe` | Küçük kurulum. Uygulamayı kurulum sırasında indirir. |
-| `iha-platformu-<sürüm>-x64.nsis.7z` | Web kurulumunun indirdiği paket. Elle indirmeye gerek yok. |
+| `Opifex-Kur.exe` | Küçük kurulum. Uygulamayı kurulum sırasında indirir. |
+| `opifex-kurulum-<sürüm>.exe` | Tam kurulum. İnternet gerekmez. |
+| `bilgi-*.sqlite.zst` | Asistanın bilgi kütüphanesi. Uygulama içinden iner, elle indirmeye gerek yok. |
+| `iha-platformu-<sürüm>-x64.nsis.7z` | Küçük kurulumun indirdiği paket. Elle indirmeye gerek yok. |
 
 Kurulum dosyası imzasızdır. Windows "bilgisayarınızı korudu" derse **Ek bilgi → Yine de çalıştır** seçilir.
